@@ -1,0 +1,11 @@
+# Amazon Connect CCP URL, including /ccp-v2/
+VITE_CONNECT_CCP_URL="https://digiclarity-training-v1.my.connect.aws/ccp-v2/"
+# Region for Amazon Connect ChatJS
+VITE_CONNECT_REGION=us-east-1
+
+# Public HTTPS endpoint backed by a server-side StartChatContact implementation.
+# Never put AWS access keys or the participant token in this file.
+VITE_CHAT_START_ENDPOINT="http://5s8gp8p8n5.execute-api.us-east-1.amazonaws.com/start-chat"
+
+# Customer-facing contact-center phone number, in international format
+VITE_SUPPORT_PHONE="+14256712883"
