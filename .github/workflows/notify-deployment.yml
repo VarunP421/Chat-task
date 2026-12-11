@@ -1,0 +1,29 @@
+
+name: Notify Terraform Deployment
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Terraform Plan
+        env:
+          GH_TOKEN: ${{ secrets.TERRAFORM_REPO_DISPATCH_TOKEN }}
+        run: |
+          curl --fail-with-body \
+            --request POST \
+            --url https://api.github.com/repos/aryanrangani79/ct-terraform-dev/dispatches \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            --data "$(jq -n \
+              --arg sha "$GITHUB_SHA" \
+              '{event_type:"deploy-dev",client_payload:{ref:$sha}}')"
